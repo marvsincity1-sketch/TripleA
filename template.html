@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- BONUS : Rafraîchissement automatique de la page toutes les 30 secondes -->
+    <meta http-equiv="refresh" content="30">
+    <title>Dashboard Monitoring - Challenge Triple A</title>
+    <!-- Lien vers la feuille de style CSS -->
+    <link rel="stylesheet" href="template.css">
+</head>
+<body>
+
+    <!-- BALISE SÉMANTIQUE OBLIGATOIRE : En-tête avec titre et horodatage -->
+    <header>
+        <h1>🚀 Monitoring Système Linux</h1>
+        <p>Actualisation auto (30s) • Dernière mise à jour : <strong>{{ timestamp }}</strong></p>
+    </header>
+
+    <!-- BALISE SÉMANTIQUE OBLIGATOIRE : Conteneur principal -->
+    <main>
+
+        <!-- SECTION 1 (BONUS) : Jauges graphiques SVG avec code couleur dynamique -->
+        <section class="card full-width gauges-container">
+            <!-- Jauge CPU -->
+            <div class="gauge-box">
+                <h2>⚡ Charge CPU</h2>
+                <svg viewBox="0 0 36 36" class="circular-chart">
+                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <!-- stroke reçoit la couleur (#28a745, #fd7e14 ou #dc3545) et stroke-dasharray le pourcentage -->
+                    <path class="circle" stroke="{{ cpu_color }}" stroke-dasharray="{{ cpu_usage }}, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <text x="18" y="20.35" class="percentage">{{ cpu_usage }}%</text>
+                </svg>
+                <p class="sub-info">{{ cpu_cores }} cœurs • {{ cpu_freq }} MHz</p>
+            </div>
+
+            <!-- Jauge Mémoire RAM -->
+            <div class="gauge-box">
+                <h2>🧠 Mémoire RAM</h2>
+                <svg viewBox="0 0 36 36" class="circular-chart">
+                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <path class="circle" stroke="{{ ram_color }}" stroke-dasharray="{{ ram_percent }}, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <text x="18" y="20.35" class="percentage">{{ ram_percent }}%</text>
+                </svg>
+                <p class="sub-info">{{ ram_used }} Go / {{ ram_total }} Go</p>
+            </div>
+
+            <!-- Jauge Espace Disque -->
+            <div class="gauge-box">
+                <h2>💾 Espace Disque (/)</h2>
+                <svg viewBox="0 0 36 36" class="circular-chart">
+                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <path class="circle" stroke="{{ disk_color }}" stroke-dasharray="{{ disk_percent }}, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <text x="18" y="20.35" class="percentage">{{ disk_percent }}%</text>
+                </svg>
+                <p class="sub-info">{{ disk_used }} Go / {{ disk_total }} Go</p>
+            </div>
+        </section>
+
+        <!-- SECTION 2 : Informations Système & Réseau -->
+        <section class="card">
+            <h2>⚙️ Système & Réseau</h2>
+            <ul>
+                <li><strong>Machine :</strong> {{ hostname }}</li>
+                <li><strong>OS :</strong> {{ os_info }}</li>
+                <li><strong>Démarrage :</strong> {{ boot_time }}</li>
+                <li><strong>Uptime :</strong> {{ uptime }}</li>
+                <li><strong>Utilisateurs connectés :</strong> {{ users_count }}</li>
+                <li><strong>Adresse IP principale :</strong> <span class="badge">{{ ip_address }}</span></li>
+            </ul>
+            <!-- BONUS : Load Average -->
+            <div class="load-box">
+                <strong>Load Average (1 / 5 / 15 min) :</strong><br>
+                <span>{{ load_1 }}</span> • <span>{{ load_5 }}</span> • <span>{{ load_15 }}</span>
+            </div>
+        </section>
+
+        <!-- SECTION 3 (BONUS) : Détail de l'utilisation par cœur CPU -->
+        <section class="card">
+            <h2>📊 Détail par Cœur CPU</h2>
+            <div class="cores-grid">
+                <!-- Python injecte ici les mini-barres pour chaque cœur -->
+                {{ cpu_cores_list }}
+            </div>
+        </section>
+
+        <!-- SECTION 4 : Top 3 Processus & Plus gros fichiers -->
+        <section class="card">
+            <h2>🔥 Top 3 Processus Gourmands</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>CPU (%)</th>
+                        <th>RAM (%)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Python injecte ici les 3 lignes <tr> -->
+                    {{ top_processes_rows }}
+                </tbody>
+            </table>
+
+            <h3 class="sub-title">🐘 Top 3 Plus Gros Fichiers</h3>
+            <ul class="big-files">
+                {{ biggest_files_list }}
+            </ul>
+        </section>
+
+        <!-- SECTION 5 : Analyse des Fichiers -->
+        <section class="card full-width">
+            <h2>📁 Analyse des Fichiers ({{ analyzed_folder }}) — {{ total_files }} fichiers suivis</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Extension</th>
+                        <th>Nombre</th>
+                        <th>Pourcentage</th>
+                        <th>Espace Disque</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Python injecte ici les lignes pour les 12 extensions -->
+                    {{ extensions_rows }}
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <!-- BALISE SÉMANTIQUE OBLIGATOIRE : Pied de page -->
+    <footer>
+        <p>Généré automatiquement par <code>monitor.py</code> — Challenge Triple A (Benoit, Ana, Aly)</p>
+    </footer>
+
+</body>
+</html>
