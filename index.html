@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- BONUS : Rafraîchissement automatique de la page toutes les 30 secondes -->
+    <meta http-equiv="refresh" content="30">
+    <title>Dashboard Monitoring - Challenge Triple A</title>
+    <!-- Lien vers la feuille de style CSS -->
+    <link rel="stylesheet" href="template.css">
+</head>
+<body>
+
+    <!-- BALISE SÉMANTIQUE OBLIGATOIRE : En-tête avec titre et horodatage -->
+    <header>
+        <h1>🚀 Monitoring Système Linux</h1>
+        <p>Actualisation auto (30s) • Dernière mise à jour : <strong>11/12/2026 15:37:48</strong></p>
+    </header>
+
+    <!-- BALISE SÉMANTIQUE OBLIGATOIRE : Conteneur principal -->
+    <main>
+
+        <!-- SECTION 1 (BONUS) : Jauges graphiques SVG avec code couleur dynamique -->
+        <section class="card full-width gauges-container">
+            <!-- Jauge CPU -->
+            <div class="gauge-box">
+                <h2>⚡ Charge CPU</h2>
+                <svg viewBox="0 0 36 36" class="circular-chart">
+                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <!-- stroke reçoit la couleur (#28a745, #fd7e14 ou #dc3545) et stroke-dasharray le pourcentage -->
+                    <path class="circle" stroke="#28a745" stroke-dasharray="13.5, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <text x="18" y="20.35" class="percentage">13.5%</text>
+                </svg>
+                <p class="sub-info">8 cœurs • 3504 MHz</p>
+            </div>
+
+            <!-- Jauge Mémoire RAM -->
+            <div class="gauge-box">
+                <h2>🧠 Mémoire RAM</h2>
+                <svg viewBox="0 0 36 36" class="circular-chart">
+                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <path class="circle" stroke="#fd7e14" stroke-dasharray="56.1, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <text x="18" y="20.35" class="percentage">56.1%</text>
+                </svg>
+                <p class="sub-info">8.25 Go / 16.0 Go</p>
+            </div>
+
+            <!-- Jauge Espace Disque -->
+            <div class="gauge-box">
+                <h2>💾 Espace Disque (/)</h2>
+                <svg viewBox="0 0 36 36" class="circular-chart">
+                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <path class="circle" stroke="#28a745" stroke-dasharray="4.1, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <text x="18" y="20.35" class="percentage">4.1%</text>
+                </svg>
+                <p class="sub-info">12.72 Go / 460.43 Go</p>
+            </div>
+        </section>
+
+        <!-- SECTION 2 : Informations Système & Réseau -->
+        <section class="card">
+            <h2>⚙️ Système & Réseau</h2>
+            <ul>
+                <li><strong>Machine :</strong> macbook-air-de-ana.home</li>
+                <li><strong>OS :</strong> Darwin 27.0.0</li>
+                <li><strong>Démarrage :</strong> 2026-12-11 15:28:51</li>
+                <li><strong>Uptime :</strong> 0j 0h 8m</li>
+                <li><strong>Utilisateurs connectés :</strong> 2</li>
+                <li><strong>Adresse IP principale :</strong> <span class="badge">192.168.1.19</span></li>
+            </ul>
+            <!-- BONUS : Load Average -->
+            <div class="load-box">
+                <strong>Load Average (1 / 5 / 15 min) :</strong><br>
+                <span>2.82</span> • <span>8.14</span> • <span>7.43</span>
+            </div>
+        </section>
+
+        <!-- SECTION 3 (BONUS) : Détail de l'utilisation par cœur CPU -->
+        <section class="card">
+            <h2>📊 Détail par Cœur CPU</h2>
+            <div class="cores-grid">
+                <!-- Python injecte ici les mini-barres pour chaque cœur -->
+                <div class="core-item"><span>Core 1: 16.0%</span><div class="core-bar"><div style="width: 16.0%"></div></div></div><div class="core-item"><span>Core 2: 13.1%</span><div class="core-bar"><div style="width: 13.1%"></div></div></div><div class="core-item"><span>Core 3: 14.9%</span><div class="core-bar"><div style="width: 14.9%"></div></div></div><div class="core-item"><span>Core 4: 7.1%</span><div class="core-bar"><div style="width: 7.1%"></div></div></div><div class="core-item"><span>Core 5: 12.0%</span><div class="core-bar"><div style="width: 12.0%"></div></div></div><div class="core-item"><span>Core 6: 8.0%</span><div class="core-bar"><div style="width: 8.0%"></div></div></div><div class="core-item"><span>Core 7: 5.9%</span><div class="core-bar"><div style="width: 5.9%"></div></div></div><div class="core-item"><span>Core 8: 3.0%</span><div class="core-bar"><div style="width: 3.0%"></div></div></div>
+            </div>
+        </section>
+
+        <!-- SECTION 4 : Top 3 Processus & Plus gros fichiers -->
+        <section class="card">
+            <h2>🔥 Top 3 Processus Gourmands</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>CPU (%)</th>
+                        <th>RAM (%)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Python injecte ici les 3 lignes <tr> -->
+                    <tr><td>Code Helper (Renderer)</td><td>0.0%</td><td>6.65%</td></tr>
+<tr><td>Discord Helper (Renderer)</td><td>0.0%</td><td>3.54%</td></tr>
+<tr><td>Code Helper (Plugin)</td><td>0.0%</td><td>3.19%</td></tr>
+
+                </tbody>
+            </table>
+
+            <h3 class="sub-title">🐘 Top 3 Plus Gros Fichiers</h3>
+            <ul class="big-files">
+                <li>iPhone13,1_18.5_22F76_Restore.ipsw — 8620.15 Mo</li>
+<li>Windows11_26100.4349_Professional_fr-fr_arm64.iso — 5046.19 Mo</li>
+<li>Windows11_26100.4349_Professional_en-us_arm64.iso — 5024.41 Mo</li>
+
+            </ul>
+        </section>
+
+        <!-- SECTION 5 : Analyse des Fichiers -->
+        <section class="card full-width">
+            <h2>📁 Analyse des Fichiers (/Users/anamaia) — 152507 fichiers suivis</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Extension</th>
+                        <th>Nombre</th>
+                        <th>Pourcentage</th>
+                        <th>Espace Disque</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Python injecte ici les lignes pour les 12 extensions -->
+                    <tr><td>No extension</td><td>110681</td><td>72.6%</td><td>8.04 Go</td></tr>
+<tr><td>.pyi</td><td>11160</td><td>7.3%</td><td>0.03 Go</td></tr>
+<tr><td>.png</td><td>7976</td><td>5.2%</td><td>0.24 Go</td></tr>
+<tr><td>.jpg</td><td>4779</td><td>3.1%</td><td>0.39 Go</td></tr>
+<tr><td>.json</td><td>4124</td><td>2.7%</td><td>0.07 Go</td></tr>
+<tr><td>.py</td><td>2172</td><td>1.4%</td><td>0.03 Go</td></tr>
+<tr><td>.plist</td><td>1413</td><td>0.9%</td><td>0.02 Go</td></tr>
+<tr><td>.svg</td><td>1180</td><td>0.8%</td><td>0.01 Go</td></tr>
+<tr><td>.jpeg</td><td>921</td><td>0.6%</td><td>0.14 Go</td></tr>
+<tr><td>.log</td><td>695</td><td>0.5%</td><td>0.15 Go</td></tr>
+<tr><td>.tga</td><td>670</td><td>0.4%</td><td>0.02 Go</td></tr>
+<tr><td>.txt</td><td>601</td><td>0.4%</td><td>0.03 Go</td></tr>
+
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <!-- BALISE SÉMANTIQUE OBLIGATOIRE : Pied de page -->
+    <footer>
+        <p>Généré automatiquement par <code>monitor.py</code> — Challenge Triple A (Benoit, Ana, Aly)</p>
+    </footer>
+
+</body>
+</html>
