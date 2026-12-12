@@ -1,0 +1,203 @@
+/* Réinitialisation de base et police moderne */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #2c3e50;
+    line-height: 1.5;
+}
+
+/* En-tête */
+header {
+    background: linear-gradient(135deg, #0052cc, #003380);
+    color: white;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 0.3rem;
+}
+
+/* Grille principale responsive (CSS Grid) */
+main {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Permet à une carte d'occuper toute la largeur de la grille */
+.full-width {
+    grid-column: 1 / -1;
+}
+
+/* Style des cartes */
+.card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+.card h2 {
+    color: #0052cc;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #f0f2f5;
+    padding-bottom: 0.5rem;
+}
+
+.sub-title {
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: #0052cc;
+    font-size: 1rem;
+}
+
+/* Style des jauges circulaires SVG */
+.gauges-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    text-align: center;
+}
+
+.gauge-box {
+    flex: 1;
+    min-width: 200px;
+}
+
+.gauge-box h2 {
+    border-bottom: none;
+    margin-bottom: 0.2rem;
+}
+
+.circular-chart {
+    display: block;
+    margin: 10px auto;
+    max-width: 135px;
+    max-height: 135px;
+}
+
+.circle-bg {
+    fill: none;
+    stroke: #e9ecef;
+    stroke-width: 3.2;
+}
+
+.circle {
+    fill: none;
+    stroke-width: 3.2;
+    stroke-linecap: round;
+    transition: stroke-dasharray 0.5s ease;
+}
+
+.percentage {
+    fill: #2c3e50;
+    font-size: 0.52em;
+    font-weight: bold;
+    text-anchor: middle;
+}
+
+.sub-info {
+    font-size: 0.9rem;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+/* Grille pour le détail par cœur CPU */
+.cores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.8rem;
+}
+
+.core-item {
+    background: #f8f9fa;
+    padding: 0.6rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    border: 1px solid #e9ecef;
+}
+
+.mini-bar {
+    height: 8px;
+    background: #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 6px;
+}
+
+.mini-bar div {
+    height: 100%;
+}
+
+/* Listes, badges et encadré Load Average */
+ul {
+    list-style: none;
+}
+
+li {
+    margin-bottom: 0.5rem;
+}
+
+.badge {
+    background-color: #0052cc;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 0.95rem;
+}
+
+.load-box {
+    margin-top: 1rem;
+    padding: 0.8rem;
+    background-color: #eef4ff;
+    border-left: 4px solid #0052cc;
+    border-radius: 4px;
+    font-size: 0.95rem;
+}
+
+/* Tableaux */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.5rem;
+}
+
+th, td {
+    text-align: left;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background-color: #f8f9fa;
+    color: #495057;
+    font-weight: 600;
+}
+
+tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* Pied de page */
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: #6c757d;
+    font-size: 0.9rem;
+    margin-top: 1rem;
+}

@@ -1,0 +1,5 @@
+index.html
+mock_index.html
+browser.log
+__pycache__/
+*.pyc
